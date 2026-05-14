@@ -1,0 +1,1 @@
+ALTER TABLE `recurring_tasks` MODIFY COLUMN `blockType` varchar(20) NOT NULL DEFAULT 'routine';

@@ -1,0 +1,174 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1777984664672,
+      "tag": "0000_curved_exiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1777985010140,
+      "tag": "0001_smooth_morg",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1777987492008,
+      "tag": "0002_sour_meteorite",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1777987616348,
+      "tag": "0003_lying_the_call",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1777992285409,
+      "tag": "0004_minor_blob",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1777997281604,
+      "tag": "0005_chubby_ser_duncan",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1778000398383,
+      "tag": "0006_busy_thing",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1778001713439,
+      "tag": "0007_fixed_mole_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1778005612687,
+      "tag": "0008_early_kylun",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1778009266186,
+      "tag": "0009_bouncy_old_lace",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1778010205590,
+      "tag": "0010_redundant_black_cat",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1778012419245,
+      "tag": "0011_sad_outlaw_kid",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1778014555301,
+      "tag": "0012_optimal_squadron_supreme",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1778018645960,
+      "tag": "0013_worthless_earthquake",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1778020085826,
+      "tag": "0014_cultured_captain_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1778022453708,
+      "tag": "0015_colorful_spirit",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1778023545085,
+      "tag": "0016_omniscient_micromax",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "5",
+      "when": 1778024806920,
+      "tag": "0017_flat_hellcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1778030074042,
+      "tag": "0018_daffy_blue_shield",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "5",
+      "when": 1778032608479,
+      "tag": "0019_gifted_nova",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "5",
+      "when": 1778075781535,
+      "tag": "0020_flowery_talkback",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "5",
+      "when": 1778080277372,
+      "tag": "0021_numerous_gorgon",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "5",
+      "when": 1778096934028,
+      "tag": "0022_useful_iron_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "5",
+      "when": 1778099039419,
+      "tag": "0023_glamorous_the_anarchist",
+      "breakpoints": true
+    }
+  ]
+}

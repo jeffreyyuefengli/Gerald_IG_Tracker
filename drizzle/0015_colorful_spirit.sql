@@ -1,0 +1,2 @@
+ALTER TABLE `project_deliverables` ADD `priority` enum('Critical','High','Medium','Low') DEFAULT 'Medium' NOT NULL;--> statement-breakpoint
+ALTER TABLE `projects` ADD `priority` enum('Critical','High','Medium','Low') DEFAULT 'Medium' NOT NULL;

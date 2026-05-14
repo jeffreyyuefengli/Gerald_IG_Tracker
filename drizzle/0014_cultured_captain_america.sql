@@ -1,0 +1,1 @@
+ALTER TABLE `projects` MODIFY COLUMN `portfolio` enum('Marampa','Soremi','Investment/STF','Gerald Other') NOT NULL;
