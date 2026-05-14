@@ -168,12 +168,30 @@ export const approvalsRouter = router({
       });
       const id = result[0].insertId as number;
 
-      if (approvalStatus === "pending") {
-        await notifyAdmins(
-          "New Task Awaiting Approval",
-          `${ctx.user.name} submitted a new task "${input.name}" on project "${project.name}" for approval.`,
-          id,
-        );
+      // Notify all project members (lead, assignees, admins) about the new task
+      {
+        const db2 = await getDb();
+        if (db2) {
+          const [assigneeRows, allUsers] = await Promise.all([
+            db2.select({ userId: projectAssignees.userId }).from(projectAssignees).where(eq(projectAssignees.projectId, input.projectId)),
+            db2.select({ id: users.id, role: users.role }).from(users),
+          ]);
+          const recipientIds = new Set<number>();
+          if (project.leadUserId) recipientIds.add(project.leadUserId);
+          assigneeRows.forEach(r => recipientIds.add(r.userId));
+          allUsers.filter(u => u.role === "admin").forEach(u => recipientIds.add(u.id));
+          recipientIds.delete(ctx.user.id);
+          for (const uid of Array.from(recipientIds)) {
+            await db2.insert(notifications).values({
+              userId: uid,
+              type: "approval_request",
+              title: `New Task: "${input.name}"`,
+              message: `${ctx.user.name} created a new task on project "${project.name}".`,
+              deliverableId: id,
+              isRead: 0,
+            });
+          }
+        }
       }
 
       return { success: true, id, approvalStatus };

@@ -415,8 +415,8 @@ export default function ProjectDetail() {
                                 <SelectContent>
                                   <SelectItem value="Not Started">Not Started</SelectItem>
                                   <SelectItem value="In Progress">In Progress</SelectItem>
-                                  <SelectItem value="Completed">Completed</SelectItem>
-                                  <SelectItem value="Blocked">Blocked</SelectItem>
+                                  {canEdit && <SelectItem value="Completed">Completed</SelectItem>}
+                                  {canEdit && <SelectItem value="Blocked">Blocked</SelectItem>}
                                 </SelectContent>
                               </Select>
                             )}

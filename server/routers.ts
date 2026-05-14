@@ -383,10 +383,13 @@ export const appRouter = router({
 
         const updateData: any = {};
 
-        // Analysts can only update: hoursSpent, startDate, notes (NOT status - must submit request)
+        // Analysts can only update: status (to Not Started/In Progress only), hoursSpent, startDate, notes
         if (isAssigned && !isAdmin && !isLead) {
           if (data.status !== undefined) {
-            throw new TRPCError({ code: "FORBIDDEN", message: "Analysts cannot change status directly. Please submit a status change request." });
+            if (data.status === "Completed" || data.status === "Blocked") {
+              throw new TRPCError({ code: "FORBIDDEN", message: "Only managers can set status to Completed or Blocked." });
+            }
+            updateData.status = data.status;
           }
           if (data.hoursSpent !== undefined) updateData.hoursSpent = data.hoursSpent.toFixed(1);
           if (data.notes !== undefined) updateData.notes = data.notes;

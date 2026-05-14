@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import {
   AlertCircle, CheckCircle2, Circle, Clock, FolderOpen, LayoutGrid, List, Loader2, Paperclip, XCircle, TrendingUp, Briefcase, RefreshCw, MoreHorizontal,
 } from "lucide-react";
@@ -89,6 +90,7 @@ export default function MyTasks() {
   const [logHours, setLogHours] = useState("");
   const [logNotes, setLogNotes] = useState("");
   const utils = trpc.useUtils();
+  const { user } = useAuth();
 
   const { data, isLoading } = trpc.projects.myTasks.useQuery();
 
@@ -97,6 +99,18 @@ export default function MyTasks() {
 
   // My Tasks = ONLY deliverables assigned to this user
   const deliverables = data?.deliverables ?? [];
+
+  // Set of project IDs where current user is the lead (leads can set any status)
+  const leadProjectIds = useMemo(() => {
+    const ids = new Set<number>();
+    (data?.assignedProjects ?? []).forEach((p: any) => {
+      if (p.leadUserId === user?.id) ids.add(p.id);
+    });
+    return ids;
+  }, [data?.assignedProjects, user?.id]);
+
+  const canSetFinalStatus = (task: { projectId: number }) =>
+    user?.role === "admin" || leadProjectIds.has(task.projectId);
 
   // Stable array of deliverable IDs for attachment counts query
   const deliverableIds = useMemo(() => deliverables.map(d => d.id), [deliverables]);
@@ -458,8 +472,8 @@ export default function MyTasks() {
                                 <SelectContent>
                                   <SelectItem value="Not Started">Not Started</SelectItem>
                                   <SelectItem value="In Progress">In Progress</SelectItem>
-                                  <SelectItem value="Completed">Completed</SelectItem>
-                                  <SelectItem value="Blocked">Blocked</SelectItem>
+                                  {canSetFinalStatus(task) && <SelectItem value="Completed">Completed</SelectItem>}
+                                  {canSetFinalStatus(task) && <SelectItem value="Blocked">Blocked</SelectItem>}
                                 </SelectContent>
                               </Select>
                             </div>
@@ -569,8 +583,8 @@ export default function MyTasks() {
                         <SelectContent>
                           <SelectItem value="Not Started">Not Started</SelectItem>
                           <SelectItem value="In Progress">In Progress</SelectItem>
-                          <SelectItem value="Completed">Completed</SelectItem>
-                          <SelectItem value="Blocked">Blocked</SelectItem>
+                          {canSetFinalStatus(task) && <SelectItem value="Completed">Completed</SelectItem>}
+                          {canSetFinalStatus(task) && <SelectItem value="Blocked">Blocked</SelectItem>}
                         </SelectContent>
                       </Select>
                     </td>
