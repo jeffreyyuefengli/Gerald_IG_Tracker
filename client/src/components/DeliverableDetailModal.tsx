@@ -67,15 +67,15 @@ function ModalAttachmentPreview({ att, isImage, isPdf, isOffice }: { att: any; i
 
   if (isImage) {
     return (
-      <div className="border rounded-lg overflow-hidden bg-white">
-        <img src={`/api/attachments/download/${att.id}`} alt={att.filename} className="max-w-full max-h-80 mx-auto block" />
+      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 100, height: 320 }}>
+        <img src={`/api/attachments/download/${att.id}`} alt={att.filename} className="max-w-full max-h-full mx-auto block" />
       </div>
     );
   }
   if (isPdf) {
     return (
-      <div className="border rounded-lg overflow-hidden bg-white">
-        <iframe src={`/api/attachments/download/${att.id}`} className="w-full h-80 border-0" title={att.filename} />
+      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 100, height: 320 }}>
+        <iframe src={`/api/attachments/download/${att.id}`} className="w-full h-full border-0" title={att.filename} />
       </div>
     );
   }
@@ -84,11 +84,10 @@ function ModalAttachmentPreview({ att, isImage, isPdf, isOffice }: { att: any; i
     if (!signedData?.signedUrl) return <div className="border rounded-lg p-4 text-sm text-muted-foreground">Preview unavailable</div>;
     const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(signedData.signedUrl)}`;
     return (
-      <div className="border rounded-lg overflow-hidden bg-white">
+      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 100, height: 400 }}>
         <iframe
           src={officeViewerUrl}
-          className="w-full border-0"
-          style={{ height: "480px" }}
+          className="w-full h-full border-0"
           title={att.filename}
           allow="fullscreen"
         />
