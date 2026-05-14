@@ -48,14 +48,14 @@ function AttachmentPreview({ att, isImage, isPdf, isOffice }: { att: any; isImag
 
   if (isImage) {
     return (
-      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 120, height: 384 }}>
+      <div className="border rounded-lg bg-white overflow-auto relative" style={{ resize: "both", minHeight: 120, height: 384 }}>
         <img src={`/api/attachments/download/${att.id}`} alt={att.filename} className="max-w-full max-h-full mx-auto block" />
       </div>
     );
   }
   if (isPdf) {
     return (
-      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 120, height: 384 }}>
+      <div className="border rounded-lg bg-white overflow-auto relative" style={{ resize: "both", minHeight: 120, height: 384 }}>
         <iframe src={`/api/attachments/download/${att.id}`} className="w-full h-full border-0" title={att.filename} />
       </div>
     );
@@ -65,7 +65,7 @@ function AttachmentPreview({ att, isImage, isPdf, isOffice }: { att: any; isImag
     if (!signedData?.signedUrl) return <div className="border rounded-lg p-4 text-sm text-muted-foreground">Preview unavailable</div>;
     const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(signedData.signedUrl)}`;
     return (
-      <div className="border rounded-lg bg-white overflow-auto" style={{ resize: "both", minHeight: 120, height: 480 }}>
+      <div className="border rounded-lg bg-white overflow-auto relative" style={{ resize: "both", minHeight: 120, height: 480 }}>
         <iframe
           src={officeViewerUrl}
           className="w-full h-full border-0"

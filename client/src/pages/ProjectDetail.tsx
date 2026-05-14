@@ -777,9 +777,10 @@ function EditDeliverableDialog({ open, deliverable, onClose, onSuccess }: any) {
   const { data: allAnalystsRaw } = trpc.manager.teamMembers.useQuery();
   // Analysts can only assign to other analysts (role="user"), not managers
   const analysts = isAdminUser ? (allAnalystsRaw ?? []) : (allAnalystsRaw ?? []).filter((u: any) => u.role === "user");
+  const utils = trpc.useUtils();
 
   const mutation = trpc.projects.updateDeliverable.useMutation({
-    onSuccess: () => { toast.success("Deliverable updated"); onSuccess(); },
+    onSuccess: () => { toast.success("Deliverable updated"); utils.projects.myTasks.invalidate(); onSuccess(); },
     onError: (e) => toast.error(e.message),
   });
 

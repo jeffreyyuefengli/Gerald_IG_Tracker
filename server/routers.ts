@@ -372,8 +372,9 @@ export const appRouter = router({
         const current = currentRows[0];
 
         const project = await db.getProjectById(current.projectId);
+        if (!project) throw new TRPCError({ code: "NOT_FOUND", message: "Project not found" });
         const isAdmin = ctx.user.role === "admin";
-        const isLead = project ? project.leadUserId === ctx.user.id : false;
+        const isLead = project.leadUserId === ctx.user.id;
         const isAssigned = current.assignedUserId === ctx.user.id;
 
         // Access check: must be admin, lead, or the assigned analyst

@@ -109,8 +109,8 @@ export default function MyTasks() {
     return ids;
   }, [data?.assignedProjects, user?.id]);
 
-  const canSetFinalStatus = (task: { projectId: number }) =>
-    user?.role === "admin" || leadProjectIds.has(task.projectId);
+  const canSetFinalStatus = (task: { projectId?: number }) =>
+    user?.role === "admin" || (task.projectId !== undefined && leadProjectIds.has(task.projectId));
 
   // Stable array of deliverable IDs for attachment counts query
   const deliverableIds = useMemo(() => deliverables.map(d => d.id), [deliverables]);
