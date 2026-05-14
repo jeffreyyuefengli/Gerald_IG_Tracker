@@ -472,8 +472,8 @@ export default function MyTasks() {
                                 <SelectContent>
                                   <SelectItem value="Not Started">Not Started</SelectItem>
                                   <SelectItem value="In Progress">In Progress</SelectItem>
-                                  {canSetFinalStatus(task) && <SelectItem value="Completed">Completed</SelectItem>}
-                                  {canSetFinalStatus(task) && <SelectItem value="Blocked">Blocked</SelectItem>}
+                                  <SelectItem value="Completed" disabled={!canSetFinalStatus(task)}>Completed</SelectItem>
+                                  <SelectItem value="Blocked" disabled={!canSetFinalStatus(task)}>Blocked</SelectItem>
                                 </SelectContent>
                               </Select>
                             </div>
@@ -583,8 +583,8 @@ export default function MyTasks() {
                         <SelectContent>
                           <SelectItem value="Not Started">Not Started</SelectItem>
                           <SelectItem value="In Progress">In Progress</SelectItem>
-                          {canSetFinalStatus(task) && <SelectItem value="Completed">Completed</SelectItem>}
-                          {canSetFinalStatus(task) && <SelectItem value="Blocked">Blocked</SelectItem>}
+                          <SelectItem value="Completed" disabled={!canSetFinalStatus(task)}>Completed</SelectItem>
+                          <SelectItem value="Blocked" disabled={!canSetFinalStatus(task)}>Blocked</SelectItem>
                         </SelectContent>
                       </Select>
                     </td>
